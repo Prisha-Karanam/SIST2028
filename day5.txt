@@ -1,0 +1,212 @@
+Sorting algorithms 
+------------------
+
+n elemnts
+maximum time complexity is n^2 ( worst case scenario)
+[3 9 7 38 5 0 ]
+to sort this 
+ 
+Sorting algorithms
+==================
+
+Bubble Sorting algorithm  - checks adjacent and swaps for the condition
+Selection Sorting algorithm  
+Insetion Sorting algorithm  
+Merge Sorting algorithm  
+Quick Sorting algorithm  
+
+Bubble sort algorithm 
+---------------------
+
+import java.util.Arrays;
+
+public class Main {
+    public static void BubbleSort(int nums[]) {
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = 0; j < nums.length - 1; j++) {
+                if (nums[j] > nums[j + 1]) {
+                    // swap
+                    int temp = nums[j];
+                    nums[j] = nums[j + 1];
+                    nums[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] numbers = {64, 34, 25, 12, 22, 11, 90};
+        System.out.println("Before sorting: " + Arrays.toString(numbers));
+        BubbleSort(numbers);
+        System.out.println("After sorting: " + Arrays.toString(numbers));
+    }
+}
+
+
+output:
+Before sorting: [64, 34, 25, 12, 22, 11, 90]
+After sorting: [11, 12, 22, 25, 34, 64, 90]
+
+
+SelectionSort
+-------------
+
+
+import java.util.Arrays;
+
+public class Main {
+    public static void SelectionSort(int nums[]) {
+        for (int i = 0; i < nums.length; i++) {
+             int idx=i;
+             for (int j = i+1; j < nums.length; j++) {
+                if (nums[j] < nums[idx]) {
+                  idx=j;
+                }
+           }
+                    // swap
+                    int temp = nums[i];
+                    nums[i] = nums[idx];
+                    nums[idx] = temp;
+                }
+            }
+        
+
+    public static void main(String[] args) {
+        int[] numbers = {64, 34, 25, 12, 22, 11, 90};
+        System.out.println("Before sorting: " + Arrays.toString(numbers));
+        SelectionSort(numbers);
+        System.out.println("After sorting: " + Arrays.toString(numbers));
+    }
+}
+
+ouput;
+Before sorting: [64, 34, 25, 12, 22, 11, 90]
+After sorting: [11, 12, 22, 25, 34, 64, 90]
+
+Insertion sort
+--------------
+
+It takes one ley value and comapares with all the elements in the array , if anything is greater ,
+it will place it on its right and comapres with each element and places itself in the right position
+ 
+import java.util.Arrays;
+
+public class Main {
+    public static void InsertionSort(int nums[]) {
+        for (int i = 1; i < nums.length; i++) {
+            int key = nums[i];
+            int x = i - 1;
+
+            while (x >= 0 && nums[x] > key) {
+                nums[x + 1] = nums[x];
+                x--;
+            }
+
+            nums[x + 1] = key;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] numbers = {64, 34, 25, 12, 22, 11, 90};
+        System.out.println("Before sorting: " + Arrays.toString(numbers));
+        InsertionSort(numbers);
+        System.out.println("After sorting: " + Arrays.toString(numbers));
+    }
+}
+
+Merge sort
+==========
+
+Merge sort is a divide and conquer sorting algorithm that splits a list in half repeatedly
+until each piece has one element, then merges those pieces back together in sorted order.
+its splits into individual , then makes pairs of 2 smallest on the left , then it makes pairs with 4 with sorted 
+repeats until sorted.
+
+import java.util.Arrays;
+import java.util.ArrayList;
+
+
+public class Main {
+    public static void merg(int[] arr,int st,int mid, int end ){
+    ArrayList<Integer> ar= new ArrayList<>();
+    int x=st,y=mid+1;
+    while(x<=mid && y<=end){
+      if(arr[x]<=arr[y]){
+        ar.add(arr[x]);x++;
+        }else{
+          ar.add(arr[y]);y++;
+        }
+    }
+       while(x<=mid){
+       ar.add(arr[x]);
+       x++;
+    }
+       while(y<=end){
+       ar.add(arr[y]);
+       y++;
+    }
+       for(int i=0;i<ar.size();i++){
+       arr[st+i]=ar.get(i);
+    }
+    
+}
+    public static void MergeSort(int[] arr,int st,int end) {
+        if(st>=end) return;
+        int mid=(st+end)/2;
+        MergeSort(arr,st,mid);
+        MergeSort(arr,mid+1,end);
+        merg(arr,st,mid,end);
+    }
+          
+    
+   public static void main(String[] args) {
+    int[] arr = {64, 34, 25, 12, 22, 11, 90};
+     MergeSort(arr,0,arr.length-1);
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+
+
+QuickSort algorithm
+--------------------
+
+
+import java.util.Arrays;
+public class Main{
+   public static int partition(int[]arr,int low,int hig){
+     int pivot = arr[hig];
+     int i=low-1;
+     for(int j=low;j<hig;j++){
+       if(arr[j]<pivot){
+          i++;
+          int temp=arr[i];
+          arr[i]=arr[j];
+          arr[j]=temp;
+       }
+    }
+     int temp=arr[i+1];
+     arr[i+1] = arr[hig];
+     arr[hig]=temp;
+     return i+1;
+    }
+    public static void QuickSort(int[] arr , int low, int hig){
+       if(low<hig){
+          int pi = partition(arr,low,hig);
+          QuickSort(arr,low,pi-1);
+          QuickSort(arr,pi+1,hig);
+        }
+    }
+    
+    public static void main(String[] args ){
+       int []arr={5,4,30,2,1};
+       QuickSort(arr,0,arr.length-1);
+       System.out.println(Arrays.toString(arr));
+    }
+}
+
+output;
+[1, 2, 4, 5, 30]
+  
+
+

@@ -1,0 +1,333 @@
+Linkedlist 
+
+class Linkedlist {
+    class node {
+        int data;
+        node next;
+
+        node(int data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    node head;
+
+  
+    public void insertAtBegin(int data) {
+        node newnode = new node(data);
+        newnode.next = head;
+        head = newnode;
+    }
+
+    public void printList() {
+        node temphead = head;
+        System.out.print("[");
+        while (temphead != null) {
+            System.out.print(temphead.data + " ");
+            temphead = temphead.next;
+        }
+        System.out.println("]");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        
+        Linkedlist l = new Linkedlist();
+        
+       
+        l.insertAtBegin(10);
+        l.insertAtBegin(20);
+        l.insertAtBegin(30);
+        l.insertAtBegin(40);
+        
+        l.printList();
+    }
+}
+
+stack 
+
+class Stackk {
+    class node {
+        int data;
+        node next;
+
+        node(int data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    node top;
+
+    public void push(int data) {
+        node newnode = new node(data);
+        newnode.next = top;
+        top = newnode;
+    }
+
+    public void printStack() {
+        node temphead = top;
+        
+        while (temphead != null) {
+          System.out.println(temphead.data + " ");
+            temphead = temphead.next;
+        }
+       
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Stackk stack = new Stackk();
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+        stack.push(40);
+        stack.printStack();
+    }
+}
+
+ Stack operations 
+
+class Stackk {
+    class Node {
+        int data;
+        Node next;
+
+        Node(int data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    Node top;
+
+    public void push(int data) {
+        Node newNode = new Node(data);
+        newNode.next = top;
+        top = newNode;
+    }
+
+    public void pop() {
+        if (top == null) return;
+        top = top.next;
+    }
+
+    public int peek() {
+        if (top == null) {
+            throw new IllegalStateException("Stack is empty");
+        }
+        return top.data;
+    }
+
+    public boolean isEmpty() {
+        return top == null;
+    }
+
+    public void printStack() {
+        Node tempHead = top;
+        while (tempHead != null) {
+            System.out.print(tempHead.data + " ");
+            tempHead = tempHead.next;
+        }
+        System.out.println();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Stackk stack = new Stackk();
+        stack.push(20);
+        stack.push(30);
+        stack.push(40);
+        System.out.println(stack.peek());
+        System.out.println(stack.isEmpty());
+        stack.printStack();
+    }
+}
+
+
+
+
+class Stackk {
+    class Node {
+        int data;
+        Node next;
+
+        Node(int data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    int limit;
+    int cnt = 0;
+    Node top;
+
+    Stackk(int limit) {
+        this.limit = limit;
+    }
+
+    public void push(int data) {
+        if (cnt >= limit) {
+            System.out.println("Stack Overflow");
+            return;
+        }
+        cnt++;
+        Node newNode = new Node(data);
+        newNode.next = top;
+        top = newNode;
+    }
+
+    public void pop() {
+        if (top == null) {
+            System.out.println("Stack Underflow");
+            return;
+        }
+        top = top.next;
+        cnt--; 
+    }
+
+    public int peek() {
+        if (top == null) {
+            throw new IllegalStateException("Stack is empty");
+        }
+        return top.data;
+    }
+
+    public boolean isEmpty() {
+        return top == null;
+    }
+
+    public void printStack() {
+        Node tempHead = top;
+        while (tempHead != null) {
+            System.out.print(tempHead.data + " ");
+            tempHead = tempHead.next;
+        }
+        System.out.println();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Stackk stack = new Stackk(5);
+        stack.push(20);
+        stack.push(30);
+        stack.push(40);
+
+        stack.pop();
+        
+        stack.pop(); 
+
+        System.out.println("Top element: " + stack.peek());
+        System.out.println("Is empty: " + stack.isEmpty());  
+        stack.printStack();                                  
+    }
+}
+
+
+
+ QUEUE
+-------
+
+
+Has 2 parts rear and front 
+-------------------------
+-> 4   5    6   7    8   
+------------------------
+rear                 front 
+
+remove from front , this is FIRST IN FIRST OUT 
+
+
+If front is 1000 , rear points as 1000
+enqueue = adding elements 
+dequeue = deleting elements -> remove from front  
+
+
+
+
+SINGLY LINKEDLIST
+-----------------
+
+
+head 
+------------
+16  | 2000
+-----------
+data  address
+
+DOUBLY LINKEDLIST
+
+-------------------------
+previous| data | address 
+--------------------------
+can access previous values as well unlike the singly 
+class DoublyLinkedList {
+    class node {
+        int data;
+        node next;
+        node prev;
+
+        node(int data) {
+            this.data = data;
+            this.next = null;
+            this.prev = null;
+        }
+    }
+
+    node head;
+    node tail;
+
+    public void insertAtBegin(int data) {
+        node newnode = new node(data);
+        if (head == null) {
+            head = tail = newnode;
+            return;
+        }
+        newnode.next = head;
+        head.prev = newnode;
+        head = newnode;
+    }
+
+    public void deleteAtBegin() {
+        head = head.next;
+        head.prev = null;
+    }
+
+    public void deleteAtEnd() {
+        tail = tail.prev;
+        tail.next = null;
+    }
+
+    public void printH2T() {
+        node temphead = head;
+        while (temphead != null) {
+            System.out.print(temphead.data + " ");
+            temphead = temphead.next;
+        }
+    }
+
+    public void printT2H() {
+        node temptail = tail;
+        while (temptail != null) {
+            System.out.print(temptail.data + " ");
+            temptail = temptail.prev;
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        DoublyLinkedList list = new DoublyLinkedList();
+        list.insertAtBegin(10);
+        list.insertAtBegin(20);
+        list.insertAtBegin(30);
+        list.insertAtBegin(40);
+        list.insertAtBegin(50);
+        list.printH2T();
+    }
+}
